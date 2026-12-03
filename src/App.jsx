@@ -5,7 +5,7 @@ import { AnimatedNumber } from "./components/AnimatedNumber.jsx";
 import { LanguageSwitcher } from "./components/LanguageSwitcher.jsx";
 import { SoundToggle } from "./components/SoundToggle.jsx";
 import { useSignalMotion } from "./components/useSignalMotion.js";
-import { capabilityIcons, profileLinks } from "./data.js";
+import { capabilityIcons, companyLinks, profileLinks } from "./data.js";
 
 function Mark() { return <span className="mark" aria-hidden="true">B<b>/</b>D</span>; }
 
@@ -108,7 +108,13 @@ function Work() {
 
 function Experience() {
   const { t } = useTranslation();
-  return <section id="experience" className="sec" data-shape="river"><div className="wrap"><p className="kicker">{t("experience.kicker")}</p><Heading>{t("experience.heading")}</Heading><div className="exp-grid"><div className="tl" id="tlWrap"><span className="fill" aria-hidden="true" /><ol>{t("experience.items", { returnObjects: true }).map((item) => <li className="tli rv" key={`${item.period}-${item.company}`}><span className="node" aria-hidden="true" /><p className="per">{item.period}</p><h3>{item.company}</h3><p className="role">{item.role}</p><p>{item.detail}</p></li>)}</ol></div><aside className="card edu rv"><h3>{t("experience.education.heading")}</h3><ul>{t("experience.education.items", { returnObjects: true }).map((item) => <li key={item.period}><strong>{item.school}</strong><span>{item.degree}</span><span className="mono">{item.period}</span></li>)}</ul></aside></div></div></section>;
+  return <section id="experience" className="sec" data-shape="river"><div className="wrap"><p className="kicker">{t("experience.kicker")}</p><Heading>{t("experience.heading")}</Heading><div className="exp-grid">
+    <div className="tl" id="tlWrap"><span className="fill" aria-hidden="true" /><ol>{t("experience.items", { returnObjects: true }).map((item) => {
+      const href = companyLinks[item.id];
+      return <li className="tli rv" key={`${item.period}-${item.company}`}><span className="node" aria-hidden="true" /><p className="per">{item.period}</p><h3>{href ? <a className="company-link" href={href} target="_blank" rel="noopener noreferrer">{item.company}<ArrowUpRight size={16} aria-hidden="true" /></a> : item.company}</h3><p className="role">{item.role}</p><p>{item.detail}</p></li>;
+    })}</ol></div>
+    <aside className="card edu rv"><h3>{t("experience.education.heading")}</h3><ul>{t("experience.education.items", { returnObjects: true }).map((item) => <li key={item.period}><strong>{item.school}</strong><span>{item.degree}</span><span className="mono">{item.period}</span></li>)}</ul></aside>
+  </div></div></section>;
 }
 
 function Technology() {

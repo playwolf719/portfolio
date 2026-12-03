@@ -17,6 +17,10 @@ export const profileLinks = {
   openks: "https://github.com/ZJU-OpenKS/OpenKS",
 };
 
+export const companyLinks = {
+  hireez: "https://hireez.com/",
+};
+
 // Text content lives in src/i18n/locales/*.json. Only structural/icon
 // data that doesn't vary by language stays here, keyed to match the
 // `id` field of the corresponding translation entries.

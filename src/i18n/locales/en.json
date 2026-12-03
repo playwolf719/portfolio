@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Benjamin Deng · AI Architect",
-    "description": "Benjamin Deng - AI Architect focused on multi-agent systems, coding agents, model engineering, big data, and enterprise AI workflows."
+    "title": "Benjamin Deng · AI Platform Architect",
+    "description": "Benjamin Deng - AI Platform Architect focused on multi-agent systems, coding agents, domain-specific LLM fine-tuning, and large-scale data infrastructure."
   },
   "header": {
     "brandMark": "B/D",
-    "brandText": "Benjamin Deng · AI Architect",
+    "brandText": "Benjamin Deng · AI Platform Architect",
     "homeAriaLabel": "Back to home",
     "openNav": "Open navigation",
     "closeNav": "Close navigation",
@@ -56,7 +56,7 @@
   "hero": {
     "eyebrow": "AI PLATFORM · AGENT SYSTEMS · DATA INFRASTRUCTURE",
     "titleLine1": "Benjamin Deng",
-    "titleLine2": "AI Architect",
+    "titleLine2": "AI Platform Architect",
     "introLine1": "From high-throughput services and data lakes to AI platforms and coding agents,",
     "introLine2": "bringing AI into production through system architecture and engineering.",
     "tags": [
@@ -78,8 +78,8 @@
       {
         "value": 1,
         "suffix": "B",
-        "label": "Data Lake Scale",
-        "detail": "Offline and real-time resume pools, features, behavior, and experiment data"
+        "label": "Résumé Pool Scale",
+        "detail": "Data lake with offline and real-time résumé pools, feature KV, behavior, and experiment data"
       },
       {
         "value": 30,
@@ -112,8 +112,8 @@
         "subtitle": "Turning model capability into an evaluable, governable platform",
         "bullets": [
           "End-to-end model experimentation, training, evaluation, storage, and deployment",
-          "LLM Proxy for OpenAI, Azure OpenAI, and DeepSeek",
-          "Model quality, usage, and cost monitoring",
+          "Domain-specific distillation, supervised fine-tuning, model evaluation, and quantization",
+          "LLM Proxy to monitor quality and cost across OpenAI, Azure OpenAI, and DeepSeek",
           "Prompt Auto-Evolution: generation, scoring, policy updates, and convergence"
         ]
       },
@@ -142,7 +142,7 @@
     ],
     "engineering": {
       "title": "AI workflows shaped by Harness Engineering",
-      "description": "Understand the boundaries of Vibe Coding and build verifiable, replayable, observable development workflows that combine rapid exploration with engineering reliability.",
+      "description": "I use Codex, Cursor, and Claude Code to generate code, test, and debug. I set limits on vibe coding so AI-assisted workflows stay verifiable, replayable, and observable.",
       "principles": [
         "Verifiable",
         "Replayable",
@@ -153,8 +153,8 @@
   "work": {
     "resultLabel": "Result",
     "kicker": "Selected Systems",
-    "heading": "Turning complex technology into measurable business outcomes",
-    "description": "Focused on reusable platform capability, not buzzwords — every system is judged on stability, efficiency, and cost.",
+    "heading": "Systems built for production",
+    "description": "What I built across enterprise AI, coding agents, and data infrastructure.",
     "items": [
       {
         "index": "01",
@@ -170,6 +170,18 @@
       },
       {
         "index": "02",
+        "title": "Domain-Specific LLM Distillation & Fine-Tuning",
+        "summary": "Used a teacher model to build Q&A and reasoning datasets, then fine-tuned Qwen with Unsloth, SFT, and LoRA / QLoRA. Took the models from data cleaning and evaluation through iteration on hard examples, quantization, and inference deployment.",
+        "result": "Improved domain-specific Q&A and reasoning while lowering training and inference costs",
+        "tags": [
+          "Qwen",
+          "SFT",
+          "LoRA / QLoRA",
+          "Unsloth"
+        ]
+      },
+      {
+        "index": "03",
         "title": "Desktop & Server Code Agent Infrastructure",
         "summary": "Built a Tauri / Rust desktop workbench with a Node.js sidecar and the Cline SDK, a versioned JSONL protocol, streaming interaction, and three-tier tool approvals. The server combines Cline Core, an Agent Gateway, WebSocket, Redis, Celery, and Docker for task scheduling, sandbox orchestration, and worker registration and authentication.",
         "result": "Code search, execution, patching, multi-turn correction, and multiple models, with human approval, reconnect, isolated execution, and container reclamation",
@@ -181,7 +193,7 @@
         ]
       },
       {
-        "index": "03",
+        "index": "04",
         "title": "End-to-End AI Video Production System",
         "summary": "Led an end-to-end pipeline for LLM script generation, task orchestration, inference, KEDA-driven elastic GPU scheduling, and automated editing. Combined cost optimization and resource forecasting to support large-scale concurrent video generation.",
         "result": "Overall compute cost down 30%+, throughput significantly improved",
@@ -193,9 +205,9 @@
         ]
       },
       {
-        "index": "04",
+        "index": "05",
         "title": "Billion-Scale AI Data Lake",
-        "summary": "Built offline and real-time resume pools with Flink + Hudi, unified feature KV, behavior, and experiment data, optimized feature storage with Codis + Pika, and served non-hot data from MongoDB.",
+        "summary": "Built the offline résumé pool with Flink + Hudi for near-real-time updates and analytics. Stored the real-time pool in MongoDB for access to non-hot data. Migrated feature KV from Redis to Codis + Pika; the lake also covers user behavior and A/B test data.",
         "result": "Reduced online load, cut offline-pool cost by 33%, and saved 80% of feature-storage memory",
         "tags": [
           "Flink",
@@ -205,9 +217,9 @@
         ]
       },
       {
-        "index": "05",
+        "index": "06",
         "title": "Model Engineering Platform & LLM Proxy",
-        "summary": "Built a Kubeflow-inspired platform on Argo Workflow for experiments, training, storage, evaluation, and deployment; used LLM Proxy to monitor quality and cost across OpenAI, Azure OpenAI, and DeepSeek.",
+        "summary": "Built a Kubeflow-inspired platform on Argo Workflows for experiments, training, storage, evaluation with TensorBoard, and deployment. Used LLM Proxy to monitor quality and cost by task across OpenAI, Azure OpenAI, and DeepSeek.",
         "result": "Model launch speed improved by ~35%",
         "tags": [
           "Argo",
@@ -217,10 +229,10 @@
         ]
       },
       {
-        "index": "06",
+        "index": "07",
         "title": "Big Data & AI Task Platform",
         "summary": "Built batch and streaming task scheduling on Amazon EMR, Kubernetes, and Argo Workflow, with Jupyter + Livy + Spark for data preparation and exploration. Combined KEDA GPU scheduling with multiprocessing for PDF parsing, inference, and ffmpeg media tasks.",
-        "result": "At least 30% faster feature work and 50%+ lower cost for inference and media tasks",
+        "result": "Cut feature and metric computation time by at least 30% and inference and media task costs by 50%+",
         "tags": [
           "Spark",
           "Flink",
@@ -283,6 +295,7 @@
         "detail": "Lead AI platform architecture and application development across multi-agent systems, coding agents, model engineering, and enterprise AI workflows."
       },
       {
+        "id": "hireez",
         "period": "Apr 2022 — Aug 2024",
         "company": "hireEZ (Silicon Valley AI HR)",
         "role": "Head of Machine Learning Platform",
@@ -335,12 +348,12 @@
       {
         "id": "lang",
         "label": "Backend / Languages",
-        "value": "Python / Golang / PHP / Java / TypeScript\nDjango / FastAPI / Flask / go-zero / Express"
+        "value": "Python / Go / PHP / Java / TypeScript\nDjango / FastAPI / Flask / go-zero / Express\nNginx / uWSGI / Gunicorn"
       },
       {
         "id": "ai",
         "label": "AI / Agents",
-        "value": "LangGraph / Agno / Dify / RAG\nSFT / RLHF / Triton / Code Agent"
+        "value": "LangGraph / Agno / Dify / RAG\nCode Agent / Qwen / SFT / RLHF / LoRA / QLoRA / Unsloth / Triton"
       },
       {
         "id": "bigdata",
@@ -355,12 +368,12 @@
       {
         "id": "cloud",
         "label": "Cloud Native",
-        "value": "Docker / Kubernetes / Argo / KEDA\nKubeflow / AWS / Alibaba Cloud"
+        "value": "Docker / Kubernetes / Argo Workflows / KEDA\nKubeflow / AWS / Alibaba Cloud"
       },
       {
         "id": "observability",
-        "label": "Frontend / AI Tooling",
-        "value": "React / Vue / Next.js / Tauri\nCodex / Cursor / Claude Code"
+        "label": "Frontend / Desktop / AI Tooling",
+        "value": "React / Vue / Next.js / Tauri / Rust / Node.js\nCodex / Cursor / Claude Code"
       }
     ]
   },
