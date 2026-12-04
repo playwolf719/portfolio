@@ -31,7 +31,7 @@
       },
       {
         "id": "side-projects",
-        "label": "Side Projects"
+        "label": "Showcase"
       },
       {
         "id": "sharing",
@@ -382,7 +382,7 @@
     ]
   },
   "sideProjects": {
-    "heading": "Side projects",
+    "heading": "Showcase",
     "carouselLabel": "{{project}} screenshot carousel",
     "openScreenshots": "Enlarge {{project}} screenshot for {{caption}}",
     "closeScreenshots": "Close screenshot viewer",

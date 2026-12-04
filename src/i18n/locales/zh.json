@@ -31,7 +31,7 @@
       },
       {
         "id": "side-projects",
-        "label": "作品"
+        "label": "成果展示"
       },
       {
         "id": "sharing",
@@ -382,7 +382,7 @@
     ]
   },
   "sideProjects": {
-    "heading": "个人作品",
+    "heading": "成果展示",
     "carouselLabel": "{{project}} 截图轮播",
     "openScreenshots": "放大 {{project}} 截图 · {{caption}}",
     "closeScreenshots": "关闭截图预览",
