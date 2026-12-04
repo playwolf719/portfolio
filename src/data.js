@@ -27,7 +27,7 @@ export const sideProjects = [
     name: "Glintab",
     github: "https://github.com/playwolf719/glintab",
     chromeStore: "https://chromewebstore.google.com/detail/kcgimehlklmemfmbhocejoongjpgljog",
-    screenshots: ["youtube", "bilibili", "summary"],
+    screenshots: ["bilibili", "youtube", "summary"],
   },
   {
     id: "funcode",
