@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { ArrowUpRight, Copy, List, X } from "@phosphor-icons/react";
 import { AnimatedNumber } from "./components/AnimatedNumber.jsx";
 import { LanguageSwitcher } from "./components/LanguageSwitcher.jsx";
+import { SideProjectGallery } from "./components/SideProjectGallery.jsx";
 import { SoundToggle } from "./components/SoundToggle.jsx";
 import { useSignalMotion } from "./components/useSignalMotion.js";
 import { capabilityIcons, companyLinks, profileLinks } from "./data.js";
@@ -122,6 +123,14 @@ function Technology() {
   return <section id="stack" className="sec" data-shape="strata" style={{ paddingTop: 0 }}><div className="wrap"><h2 className="kicker">{t("technology.kicker")}</h2><div className="stack" id="stackGrid">{t("technology.items", { returnObjects: true }).map((item, i) => <div className="sgroup rv" key={item.id} style={{ "--d": i % 3 }}><h3><i aria-hidden="true" />{item.label}</h3><ul className="toks">{item.value.split(/\n|\//).map((token) => token.trim()).filter(Boolean).map((token) => <li className="tok" key={token}>{token}</li>)}</ul></div>)}</div></div></section>;
 }
 
+function SideProjects() {
+  const { t } = useTranslation();
+  return <section className="sec side-projects" id="side-projects" data-shape="fold" aria-labelledby="side-projects-title"><div className="wrap">
+    <Heading id="side-projects-title">{t("sideProjects.heading")}</Heading>
+    <SideProjectGallery />
+  </div></section>;
+}
+
 function Sharing() {
   const { t } = useTranslation();
   return <section id="sharing" className="sec" data-shape="dual"><div className="wrap"><p className="kicker">{t("sharing.kicker")}</p><Heading>{t("sharing.heading")}</Heading><p className="lede rv">{t("sharing.description")}</p><div className="share">{[{ name: "Bilibili", href: profileLinks.bilibili, label: t("sharing.linkLabel") }, { name: "YouTube", href: profileLinks.youtube, label: t("sharing.youtubeLinkLabel") }].map((item, i) => <a className="sh card rv" key={item.name} href={item.href} target="_blank" rel="noopener noreferrer" style={{ "--d": i }}><p className="num"><span>0{i + 1}</span><span>{item.name.toUpperCase()}</span></p><div><p className="plat">{item.name}</p><p className="url">{item.href.replace(/^https:\/\//, "")}</p></div><p className="go"><span>{item.label}</span><span className="circle"><ArrowUpRight size={22} aria-hidden="true" /></span></p></a>)}</div></div></section>;
@@ -137,6 +146,10 @@ export function App() {
   const canvasRef = useSignalMotion(i18n.language);
   const [copyStatus, copyEmail] = useCopyEmail();
   useEffect(() => {
+    const anchor = window.location.hash.slice(1);
+    if (anchor && window.scrollY === 0) document.getElementById(anchor)?.scrollIntoView({ behavior: "instant" });
+  }, []);
+  useEffect(() => {
     document.documentElement.lang = i18n.language === "zh" ? "zh-CN" : "en";
     document.title = t("meta.title");
     document.querySelector('meta[name="description"]')?.setAttribute("content", t("meta.description"));
@@ -145,7 +158,7 @@ export function App() {
     <a className="skip" href="#main">{i18n.language === "zh" ? "跳到主要内容" : "Skip to main content"}</a>
     <canvas id="field" ref={canvasRef} aria-hidden="true" /><div className="vignette" aria-hidden="true" /><div className="progress" id="progress" aria-hidden="true" />
     <Header /><div className="hud" aria-hidden="true"><span className="dot" /><span>SIGNAL FIELD</span><span className="shape" id="hudShape">FACE</span><span id="hudPct">000%</span></div>
-    <main id="main"><Hero onCopyEmail={copyEmail} /><Metrics /><Capabilities /><Work /><Experience /><Technology /><Sharing /><Contact onCopyEmail={copyEmail} /></main>
+    <main id="main"><Hero onCopyEmail={copyEmail} /><Metrics /><Capabilities /><Work /><Experience /><Technology /><SideProjects /><Sharing /><Contact onCopyEmail={copyEmail} /></main>
     <footer><div className="fl"><Mark /><span>© {new Date().getFullYear()} Benjamin Deng · {t("contact.footerTagline")}</span></div><nav aria-label="Links"><button type="button" onClick={copyEmail} title={t("contact.copyTitle")}>Email</button>{["github", "bilibili", "youtube"].map((key) => <a key={key} href={profileLinks[key]} target="_blank" rel="noopener noreferrer">{{ github: "GitHub", bilibili: "Bilibili", youtube: "YouTube" }[key]}</a>)}<a href={`${import.meta.env.BASE_URL}credits.txt`} target="_blank" rel="noopener noreferrer">{t("contact.credits")}</a></nav></footer>
     <div className={`toast${copyStatus ? " show" : ""}`} role="status" aria-live="polite">{copyStatus}</div>
   </>;

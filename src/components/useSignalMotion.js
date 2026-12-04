@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { createSignalField } from "./signalField.js";
 
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-const labels = { face: "FACE", monogram: "B/D", network: "NETWORK", frames: "FRAMES", strata: "STRATA", river: "RIVER", dual: "CHANNELS", ring: "SIGNAL" };
+const labels = { face: "FACE", monogram: "B/D", network: "NETWORK", frames: "FRAMES", fold: "FOLD", strata: "STRATA", river: "RIVER", dual: "CHANNELS", ring: "SIGNAL" };
 const aliases = { metrics: "home", foundations: "work", stack: "experience" };
 
 export function useSignalMotion(language) {
@@ -70,7 +70,7 @@ export function useSignalMotion(language) {
       const active = sections.find((section) => { const r = section.getBoundingClientRect(); return r.top <= vh * 0.5 && r.bottom > vh * 0.5; }) || sections[0];
       if (active.id !== current) {
         current = active.id;
-        fieldRef.current?.setShape(active.dataset.shape, ["foundations", "experience", "stack"].includes(current));
+        fieldRef.current?.setShape(active.dataset.shape, ["foundations", "experience", "stack", "side-projects"].includes(current));
         document.getElementById("hudShape").textContent = labels[active.dataset.shape];
         document.querySelectorAll("#nav a").forEach((link) => {
           if (link.hash === `#${aliases[current] || current}`) link.setAttribute("aria-current", "true");

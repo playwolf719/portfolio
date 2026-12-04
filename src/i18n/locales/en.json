@@ -30,6 +30,10 @@
         "label": "Experience"
       },
       {
+        "id": "side-projects",
+        "label": "Side Projects"
+      },
+      {
         "id": "sharing",
         "label": "Media"
       },
@@ -376,6 +380,34 @@
         "value": "React / Vue / Next.js / Tauri / Rust / Node.js\nCodex / Cursor / Claude Code"
       }
     ]
+  },
+  "sideProjects": {
+    "heading": "Side projects",
+    "carouselLabel": "{{project}} screenshot carousel",
+    "openScreenshots": "Enlarge {{project}} screenshot for {{caption}}",
+    "closeScreenshots": "Close screenshot viewer",
+    "previousScreenshot": "Previous screenshot",
+    "nextScreenshot": "Next screenshot",
+    "chromeStore": "Chrome Web Store",
+    "items": {
+      "funcode": {
+        "type": "Desktop app",
+        "description": "An AI coding workbench built with Tauri 2 and the Cline SDK, with a configurable workspace and approval mode for each task.",
+        "screenshots": {
+          "workbench": "Task workbench and run configuration",
+          "files": "Project file browser"
+        }
+      },
+      "glintab": {
+        "type": "Chrome extension",
+        "description": "Use your choice of AI model to summarize web pages, check the source text, and ask follow-up questions. Summarize YouTube and Bilibili videos and jump to key moments with timestamp links.",
+        "screenshots": {
+          "youtube": "YouTube video summary",
+          "bilibili": "Bilibili video summary",
+          "summary": "Web page summary alongside the original article"
+        }
+      }
+    }
   },
   "sharing": {
     "kicker": "Beyond the portfolio",

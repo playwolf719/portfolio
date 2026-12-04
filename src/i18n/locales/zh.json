@@ -30,6 +30,10 @@
         "label": "经历"
       },
       {
+        "id": "side-projects",
+        "label": "作品"
+      },
+      {
         "id": "sharing",
         "label": "自媒体"
       },
@@ -376,6 +380,34 @@
         "value": "React / Vue / Next.js / Tauri / Rust / Node.js\nCodex / Cursor / Claude Code"
       }
     ]
+  },
+  "sideProjects": {
+    "heading": "个人作品",
+    "carouselLabel": "{{project}} 截图轮播",
+    "openScreenshots": "放大 {{project}} 截图 · {{caption}}",
+    "closeScreenshots": "关闭截图预览",
+    "previousScreenshot": "上一张截图",
+    "nextScreenshot": "下一张截图",
+    "chromeStore": "Chrome 应用商店",
+    "items": {
+      "funcode": {
+        "type": "桌面应用",
+        "description": "基于 Tauri 2 和 Cline SDK 的 AI 编程工作台，可为每个任务单独设置工作区和审批模式。",
+        "screenshots": {
+          "workbench": "任务工作台与运行配置",
+          "files": "项目文件浏览器"
+        }
+      },
+      "glintab": {
+        "type": "Chrome 扩展",
+        "description": "用自己选择的 AI 模型解读网页、核对原文并继续追问，也能总结 YouTube 和 B 站视频，通过摘要中的时间戳跳回对应片段。",
+        "screenshots": {
+          "youtube": "YouTube 视频总结",
+          "bilibili": "B 站视频总结",
+          "summary": "网页解说 · 在原文旁查看摘要"
+        }
+      }
+    }
   },
   "sharing": {
     "kicker": "自媒体",

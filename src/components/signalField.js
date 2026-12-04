@@ -1,6 +1,23 @@
 // Particle shapes and physics ported from the selected e-signal.html reference.
 import { FACE_PLAN, LENS, TOP, buildPortrait, depthAt, lensR, lensZ, spanAt } from './portrait.js';
 
+const FOLD_COLUMNS = 19;
+const FOLD_ROWS = 5;
+const foldEdges = [];
+for (let row = 0; row < FOLD_ROWS; row++) {
+  for (let col = 0; col < FOLD_COLUMNS; col++) {
+    const vertex = row * FOLD_COLUMNS + col;
+    if (col + 1 < FOLD_COLUMNS) foldEdges.push([vertex, vertex + 1]);
+    if (row + 1 < FOLD_ROWS) {
+      foldEdges.push([vertex, vertex + FOLD_COLUMNS]);
+      if (col + 1 < FOLD_COLUMNS) {
+        const diagonal = (row + col) % 2;
+        foldEdges.push([vertex + diagonal, vertex + FOLD_COLUMNS + 1 - diagonal]);
+      }
+    }
+  }
+}
+
 export function createSignalField(cv) {
 
 
@@ -20,6 +37,8 @@ export function createSignalField(cv) {
     let shape = 'face', shapeAt = 0, alpha = 1, alphaTarget = 1;
     let mono = new Float32Array(0), monoCount = 0;
     let nodes = [], edges = [];
+    const foldX = new Float32Array(FOLD_COLUMNS * FOLD_ROWS);
+    const foldY = new Float32Array(FOLD_COLUMNS * FOLD_ROWS);
     let portrait = {}, faceT = new Float32Array(0), faceRole = new Uint8Array(0), faceIdx = new Uint32Array(0);
     let noseParticles = [];
     const roleCount = [0, 0, 0, 0];
@@ -217,6 +236,32 @@ export function createSignalField(cv) {
           } else { // scan line sweeping through each frame
             tx[i] = fx + s2[i] * fw; ty[i] = fy + fract(t * 0.18 + f * 0.137) * fh;
           }
+        }
+      },
+      fold(t) {
+        const width = H * (mobile ? 0.17 : 0.22);
+        const shear = Math.min(W * 0.16, H * 0.13);
+        for (let col = 0; col < FOLD_COLUMNS; col++) {
+          const along = col / (FOLD_COLUMNS - 1);
+          const roll = Math.sin(along * TAU - t * 0.85);
+          const span = width * (0.72 + 0.28 * Math.sin(along * Math.PI));
+          const centerX = W * (1.09 - 1.18 * along);
+          const centerY = H * (0.24 + 0.57 * along + 0.045 * roll);
+          for (let row = 0; row < FOLD_ROWS; row++) {
+            const across = 2 * row / (FOLD_ROWS - 1) - 1;
+            // Lift the center ridge and cant it as the fold travels down the ribbon.
+            const ridge = (1 - Math.abs(across)) * span * (0.55 + 0.34 * roll);
+            const vertex = row * FOLD_COLUMNS + col;
+            foldX[vertex] = centerX + across * shear + ridge * 0.65;
+            foldY[vertex] = centerY + across * span - ridge;
+          }
+        }
+        for (let i = 0; i < N; i++) {
+          const [a, b] = foldEdges[i % foldEdges.length];
+          const speed = kind[i] === 3 ? 0.14 : 0.042;
+          const along = fract(s2[i] + t * speed);
+          tx[i] = foldX[a] + (foldX[b] - foldX[a]) * along;
+          ty[i] = foldY[a] + (foldY[b] - foldY[a]) * along + (s1[i] - 0.5) * 2;
         }
       },
       strata(t) {

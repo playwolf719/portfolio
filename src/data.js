@@ -21,6 +21,22 @@ export const companyLinks = {
   hireez: "https://hireez.com/",
 };
 
+export const sideProjects = [
+  {
+    id: "glintab",
+    name: "Glintab",
+    github: "https://github.com/playwolf719/glintab",
+    chromeStore: "https://chromewebstore.google.com/detail/kcgimehlklmemfmbhocejoongjpgljog",
+    screenshots: ["youtube", "bilibili", "summary"],
+  },
+  {
+    id: "funcode",
+    name: "FunCode",
+    github: "https://github.com/playwolf719/funcode",
+    screenshots: ["workbench", "files"],
+  },
+];
+
 // Text content lives in src/i18n/locales/*.json. Only structural/icon
 // data that doesn't vary by language stays here, keyed to match the
 // `id` field of the corresponding translation entries.
