@@ -390,6 +390,16 @@
     "nextScreenshot": "下一张截图",
     "chromeStore": "Chrome 应用商店",
     "items": {
+      "facev2": {
+        "type": "3D 头部重建原型",
+        "description": "演示模型基于 AI 生成的多视角人像重建，包含完整头部和头发。支持 360° 查看，实时微调鼻梁、鼻翼、下巴和脸型，并将结果导出为 3D 文件。",
+        "screenshots": {
+          "overview": "正脸与侧脸输入示意及重建流程",
+          "turnaround": "完整头部的 360° 视图",
+          "comparison": "原始人像与 3D 模型的同角度对照",
+          "adjustments": "鼻梁、鼻翼、下巴和脸型调整示例"
+        }
+      },
       "funcode": {
         "type": "桌面应用",
         "description": "基于 Tauri 2 和 Cline SDK 的 AI 编程工作台，可为每个任务单独设置工作区和审批模式。",

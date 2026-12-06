@@ -35,6 +35,11 @@ export const sideProjects = [
     github: "https://github.com/playwolf719/funcode",
     screenshots: ["workbench", "files"],
   },
+  {
+    id: "facev2",
+    name: "Face3d",
+    screenshots: ["overview", "turnaround", "comparison", "adjustments"],
+  },
 ];
 
 // Text content lives in src/i18n/locales/*.json. Only structural/icon

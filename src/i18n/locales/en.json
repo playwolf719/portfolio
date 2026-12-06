@@ -390,6 +390,16 @@
     "nextScreenshot": "Next screenshot",
     "chromeStore": "Chrome Web Store",
     "items": {
+      "facev2": {
+        "type": "3D head reconstruction prototype",
+        "description": "The demo model reconstructs a complete head, including hair, from multiple views of an AI-generated portrait. View it from any angle, fine-tune the nose bridge, nose width, chin, and face shape in real time, and export the result as a 3D file.",
+        "screenshots": {
+          "overview": "Illustrated front and side inputs and reconstruction workflow",
+          "turnaround": "360° views of the complete head",
+          "comparison": "Reference portraits and the 3D model at matching angles",
+          "adjustments": "Example edits to the nose bridge, nose width, chin, and face shape"
+        }
+      },
       "funcode": {
         "type": "Desktop app",
         "description": "An AI coding workbench built with Tauri 2 and the Cline SDK, with a configurable workspace and approval mode for each task.",

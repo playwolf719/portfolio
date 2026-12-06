@@ -84,14 +84,14 @@ function SideProject({ project, position }) {
       <p className="side-project-type">{t(`items.${project.id}.type`)}</p>
       <h3 id={titleId}>{project.name}</h3>
       <p className="side-project-description">{t(`items.${project.id}.description`)}</p>
-      <div className="side-project-links">
-        <a className="textlink" href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`GitHub · ${project.name}`}>
+      {(project.github || project.chromeStore) && <div className="side-project-links">
+        {project.github && <a className="textlink" href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`GitHub · ${project.name}`}>
           GitHub <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
+        </a>}
         {project.chromeStore && <a className="textlink" href={project.chromeStore} target="_blank" rel="noopener noreferrer">
           {t("chromeStore")} <ArrowUpRight size={16} aria-hidden="true" />
         </a>}
-      </div>
+      </div>}
     </div>
     <dialog className="side-project-viewer" ref={viewer} aria-labelledby={viewerTitleId} onClose={closeViewer} onKeyDown={handleArrowKey}
       onClick={(event) => { if (event.currentTarget === event.target) viewer.current.close(); }}>
