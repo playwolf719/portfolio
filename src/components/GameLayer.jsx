@@ -5,6 +5,7 @@ import { emitGame, reducedMotion, sfx, stageNumber } from "./game.js";
 
 const BOOT_KEY = "game-booted";
 const CONTINUE_KEY = "game-continued";
+const CONTINUE_SECONDS = 5;
 const KONAMI = ["arrowup", "arrowup", "arrowdown", "arrowdown", "arrowleft", "arrowright", "arrowleft", "arrowright", "b", "a"];
 const HOVERABLE = ".btn,.nav a,.tok,.proj,.sh,.side-project-cover,.textlink,.language-switcher button,.sound-toggle,.company-link,.mail,.brand";
 const readFlag = (key) => { try { return sessionStorage.getItem(key) === "1"; } catch { return false; } };
@@ -20,7 +21,7 @@ export function ContinueCountdown({ onCopy }) {
   const { t } = useTranslation();
   const ref = useRef(null);
   const counting = useRef(false);
-  const [count, setCount] = useState(() => readFlag(CONTINUE_KEY) || reducedMotion() ? 0 : 9);
+  const [count, setCount] = useState(() => readFlag(CONTINUE_KEY) || reducedMotion() ? 0 : CONTINUE_SECONDS);
   const done = count === 0;
   useEffect(() => {
     if (done) return undefined;
@@ -28,14 +29,14 @@ export function ContinueCountdown({ onCopy }) {
     const observer = new IntersectionObserver(([entry]) => {
       clearInterval(timer);
       counting.current = entry.isIntersecting;
-      if (!entry.isIntersecting) { setCount(9); return; }
+      if (!entry.isIntersecting) { setCount(CONTINUE_SECONDS); return; }
       timer = setInterval(() => setCount((value) => Math.max(0, value - 1)), 1000);
     }, { threshold: 0.6 });
     observer.observe(ref.current);
     return () => { observer.disconnect(); clearInterval(timer); };
   }, [done]);
   useEffect(() => {
-    if (!counting.current || count === 9) return;
+    if (!counting.current || count === CONTINUE_SECONDS) return;
     sfx(count ? "tick" : "coin");
     if (!count) { counting.current = false; writeFlag(CONTINUE_KEY); }
   }, [count]);
