@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
 import { createSignalField } from "./signalField.js";
+import { emitGame, sfx, stageCode, stageNumber } from "./game.js";
 
 const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
-const labels = { face: "FACE", monogram: "B/D", network: "NETWORK", frames: "FRAMES", fold: "FOLD", strata: "STRATA", river: "RIVER", dual: "CHANNELS", ring: "SIGNAL" };
+const pixelSections = { stack: 5, contact: 4 };
 const aliases = { metrics: "home", foundations: "work", stack: "experience" };
 
 export function useSignalMotion(language) {
@@ -53,6 +54,7 @@ export function useSignalMotion(language) {
       const progress = clamp(y / Math.max(1, document.documentElement.scrollHeight - vh));
       document.getElementById("progress").style.transform = `scaleX(${progress})`;
       document.getElementById("hudPct").textContent = `${String(Math.round(progress * 100)).padStart(3, "0")}%`;
+      document.getElementById("hudXp").style.setProperty("--xp", progress);
       document.getElementById("top").classList.toggle("scrolled", y > 40);
       heroTitle.style.setProperty("--hw", String(Math.round(640 - 330 * clamp(y / vh))));
       const title = heroTitle.getBoundingClientRect();
@@ -63,15 +65,28 @@ export function useSignalMotion(language) {
         document.getElementById("pinIdx").textContent = String(Math.min(track.children.length, Math.floor(p * track.children.length * 0.9999) + 1)).padStart(2, "0");
         document.getElementById("pinBar").style.transform = `scaleX(${p})`;
       }
+      // Mission cards earn their stamp once they slide into view.
+      track.querySelectorAll(".proj:not(.cleared)").forEach((card) => {
+        const r = card.getBoundingClientRect();
+        if (r.left < window.innerWidth * 0.72 && r.right > 0 && r.top < vh * 0.8 && r.bottom > 0) card.classList.add("cleared");
+      });
       const marker = vh * 0.62;
       const rect = timeline.getBoundingClientRect();
       timeline.style.setProperty("--tp", clamp((marker - rect.top) / Math.max(1, rect.height)));
-      timeline.querySelectorAll(".tli").forEach((item) => item.classList.toggle("lit", item.getBoundingClientRect().top + 10 < marker));
+      timeline.querySelectorAll(".tli").forEach((item) => {
+        const lit = item.getBoundingClientRect().top + 10 < marker;
+        item.classList.toggle("lit", lit);
+        if (lit && !item.classList.contains("saved")) { item.classList.add("saved"); sfx("save"); }
+      });
       const active = sections.find((section) => { const r = section.getBoundingClientRect(); return r.top <= vh * 0.5 && r.bottom > vh * 0.5; }) || sections[0];
       if (active.id !== current) {
+        const initial = !current;
         current = active.id;
         fieldRef.current?.setShape(active.dataset.shape, ["foundations", "experience", "stack", "side-projects"].includes(current));
-        document.getElementById("hudShape").textContent = labels[active.dataset.shape];
+        fieldRef.current?.setPixel(pixelSections[current] || 0);
+        document.getElementById("hudStage").textContent = `ST.${stageNumber(current)}`;
+        document.getElementById("hudShape").textContent = stageCode(current);
+        emitGame("area", { id: current, initial });
         document.querySelectorAll("#nav a").forEach((link) => {
           if (link.hash === `#${aliases[current] || current}`) link.setAttribute("aria-current", "true");
           else link.removeAttribute("aria-current");
@@ -131,5 +146,5 @@ export function useSignalMotion(language) {
     };
   }, [language]);
 
-  return canvasRef;
+  return [canvasRef, fieldRef];
 }

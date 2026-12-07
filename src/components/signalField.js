@@ -18,11 +18,20 @@ for (let row = 0; row < FOLD_ROWS; row++) {
   }
 }
 
+// Hidden stage pixel sprites: two invader animation frames and the player ship.
+const sprite = (rows) => rows.flatMap((row, r) => [...row].flatMap((cell, c) => cell === 'X' ? [[c, r]] : []));
+const INVADER = [
+  sprite(['..X.....X..', '...X...X...', '..XXXXXXX..', '.XX.XXX.XX.', 'XXXXXXXXXXX', 'X.XXXXXXX.X', 'X.X.....X.X', '...XX.XX...']),
+  sprite(['..X.....X..', 'X..X...X..X', 'X.XXXXXXX.X', 'XXX.XXX.XXX', 'XXXXXXXXXXX', '.XXXXXXXXX.', '..X.....X..', '.X.......X.']),
+];
+const SHIP = sprite(['.....X.....', '....XXX....', '.XXXXXXXXX.', 'XXXXXXXXXXX', 'XXXXXXXXXXX']);
+
 export function createSignalField(cv) {
 
 
     const ctx = cv.getContext('2d', { alpha: true });
-    if (!ctx) return { init() {}, setShape() {}, setReduced() {}, setAnchor() {}, setOcclusion() {}, destroy() {} };
+    const noop = () => {};
+    if (!ctx) return { init: noop, setShape: noop, setReduced: noop, setAnchor: noop, setOcclusion: noop, setPixel: noop, reform: noop, faceBox: () => null, startGame: () => false, stopGame: noop, fire: noop, steer: noop, destroy: noop };
     const listeners = new AbortController();
     let disposed = false, rt = 0;
     const listen = (target, event, handler, options = {}) => target.addEventListener(event, handler, { ...options, signal: listeners.signal });
@@ -46,6 +55,7 @@ export function createSignalField(cv) {
     let raf = 0, running = false, last = 0, frozenT = 0;
     const ptr = { x: -9999, y: -9999, on: false };
     const bursts = [];
+    let pixelBase = 0, pixelAt = -1e9, game = null;
 
     const fract = (v) => v - Math.floor(v);
     const hash = (n) => fract(Math.sin(n * 127.1 + 311.7) * 43758.5453);
@@ -305,8 +315,68 @@ export function createSignalField(cv) {
             tx[i] = cx + Math.cos(a) * rr; ty[i] = cy + Math.sin(a) * rr;
           }
         }
+      },
+      invaders(t) {
+        const L = game.L = gameLayout(), { cols, g } = L, count = game.alive.length;
+        // Retro stepped march: the formation moves in whole double-pixel steps.
+        const amp = Math.max(0, Math.min(W * 0.08, (W - L.fw) / 2 - 3 * g));
+        const ox = game.ox = Math.round(Math.sin(t * 0.8) * amp / (g * 2)) * g * 2;
+        const cells = INVADER[Math.floor(t * 2) % 2];
+        for (let i = 0; i < N; i++) {
+          const k = i % count;
+          if (!game.alive[k]) { tx[i] = s1[i] * W; ty[i] = s2[i] * H; continue; } // destroyed invaders become a star field
+          const [c, r] = cells[((i / count) | 0) % cells.length];
+          tx[i] = L.x0 + ox + (k % cols) * 16 * g + (c + 0.5 + (s1[i] - 0.5) * 0.7) * g;
+          ty[i] = L.y0 + ((k / cols) | 0) * 12 * g + (r + 0.5 + (s2[i] - 0.5) * 0.7) * g;
+        }
       }
     };
+
+    function gameLayout() {
+      const cols = game.cols, rows = 3;
+      const g = Math.max(3, Math.floor(Math.min(8, W * 0.7 / (cols * 16), H * 0.42 / (rows * 12))));
+      const fw = (cols * 16 - 5) * g;
+      return { cols, g, fw, x0: Math.round((W - fw) / 2 / g) * g, y0: Math.round(H * 0.16 / g) * g, shipY: Math.round((H - 150 - 5 * g) / g) * g };
+    }
+    function updateGame(now) {
+      const L = game.L;
+      if (!L) return;
+      const target = game.steer ? game.shipX + game.steer * 11 : ptr.on ? ptr.x : game.shipX;
+      game.shipX = clamp(game.shipX + (target - game.shipX) * (game.steer ? 1 : 0.2), 6 * L.g, W - 6 * L.g);
+      for (let b = game.bullets.length - 1; b >= 0; b--) {
+        const B = game.bullets[b];
+        B.y -= 13;
+        let hit = B.y < -20;
+        for (let k = 0; !hit && k < game.alive.length; k++) {
+          if (!game.alive[k]) continue;
+          const ix = L.x0 + game.ox + (k % L.cols) * 16 * L.g, iy = L.y0 + ((k / L.cols) | 0) * 12 * L.g;
+          if (B.x < ix - 2 || B.x > ix + 11 * L.g + 2 || B.y < iy || B.y > iy + 8 * L.g) continue;
+          hit = true; game.alive[k] = 0; game.left--; game.score += 100;
+          bursts.push({ x: ix + 5.5 * L.g, y: iy + 4 * L.g, t: now });
+          game.cb.onHit?.(game.score);
+          if (!game.left) { game.clearAt = now; game.cb.onClear?.(game.score); }
+        }
+        if (hit) game.bullets.splice(b, 1);
+      }
+      if (game.clearAt && now - game.clearAt > 2600) stopGame();
+    }
+    function drawGame() {
+      const L = game.L;
+      if (!L) return;
+      const { g } = L, sx = Math.round((game.shipX - 5.5 * g) / g) * g;
+      ctx.fillStyle = '#C6FF3D';
+      for (const [c, r] of SHIP) ctx.fillRect(sx + c * g, L.shipY + r * g, g - 1, g - 1);
+      for (const B of game.bullets) {
+        ctx.fillStyle = 'rgba(198,255,61,0.25)'; ctx.fillRect(B.x - 4, B.y - 10, 8, 20);
+        ctx.fillStyle = '#C6FF3D'; ctx.fillRect(B.x - 1.5, B.y - 8, 3, 16);
+      }
+    }
+    /** Grid size for blocky rendering: the section's base level, the invader cell size, or a fading shape-change dissolve. */
+    function pixelGrid() {
+      const since = performance.now() - pixelAt;
+      const dissolve = !reduced && since < 700 ? Math.round(12 * (1 - since / 700)) : 0;
+      return Math.max(game ? game.L?.g ?? 0 : pixelBase, dissolve);
+    }
 
     function resize(force) {
       const nw = window.innerWidth, nh = window.innerHeight;
@@ -337,7 +407,7 @@ export function createSignalField(cv) {
       for (let i = 0; i < N; i++) {
         const k = since > delay[i] ? P.spring * (0.55 + s1[i] * 0.9) : 0.0012;
         let ax = (tx[i] - x[i]) * k, ay = (ty[i] - y[i]) * k;
-        if (ptr.on) {
+        if (ptr.on && !game) {
           const dx = x[i] - ptr.x, dy = y[i] - ptr.y, d2 = dx * dx + dy * dy;
           if (d2 < R2 && d2 > 0.01) {
             const d = Math.sqrt(d2), f = (1 - d / R) * (1 - d / R) * P.pointerF;
@@ -354,6 +424,7 @@ export function createSignalField(cv) {
       }
       for (let b = bursts.length - 1; b >= 0; b--) if (now - bursts[b].t > 700) bursts.splice(b, 1);
       alpha += (alphaTarget - alpha) * 0.05;
+      if (game) updateGame(now);
     }
 
     const STYLES = ['rgba(125,131,142,0.42)', 'rgba(167,173,184,0.6)', 'rgba(237,239,243,0.78)', '#C6FF3D'];
@@ -365,8 +436,14 @@ export function createSignalField(cv) {
         for (const [a, b] of edges) { ctx.moveTo(nodes[a].x, nodes[a].y); ctx.lineTo(nodes[b].x, nodes[b].y); }
         ctx.stroke();
       }
+      const pg = pixelGrid();
       for (let b = 0; b < 4; b++) {
         const list = buckets[b], sz = b === 3 ? 2 : b === 2 ? 1.5 : 1.3;
+        if (pg >= 2) { // snap to a coarse grid for a pixel-art look
+          ctx.fillStyle = STYLES[b];
+          for (let j = 0; j < list.length; j++) { const i = list[j]; ctx.fillRect(Math.floor(x[i] / pg) * pg, Math.floor(y[i] / pg) * pg, pg - 1, pg - 1); }
+          continue;
+        }
         if (b === 3) { // soft glow under the lime accents
           ctx.fillStyle = 'rgba(198,255,61,0.16)';
           for (let j = 0; j < list.length; j++) { const i = list[j]; ctx.fillRect(x[i] - 2.5, y[i] - 2.5, 5, 5); }
@@ -375,6 +452,7 @@ export function createSignalField(cv) {
         for (let j = 0; j < list.length; j++) { const i = list[j]; ctx.fillRect(x[i] - sz / 2, y[i] - sz / 2, sz, sz); }
       }
       ctx.globalAlpha = 1;
+      if (game) { drawGame(); return; }
       // Fade particles that pass behind the hero title so the name stays crisp.
       if (occlusion && occlusion.bottom > 0 && occlusion.top < H) {
         const { top, bottom } = occlusion, edge = 16, fade = ctx.createLinearGradient(0, top - edge, 0, bottom + edge);
@@ -408,12 +486,47 @@ export function createSignalField(cv) {
     function stop() { running = false; cancelAnimationFrame(raf); }
 
     function setShape(name, dim) {
+      if (game) { game.prev = [name, dim]; return; }
       alphaTarget = dim ? 0.55 : 1;
       if (!SHAPES[name] || name === shape) { if (reduced) snap(); return; }
-      shape = name; shapeAt = performance.now();
+      shape = name; shapeAt = pixelAt = performance.now();
       for (let i = 0; i < N; i++) delay[i] = s2[i] * P.stagger * 0.6;
       if (reduced) snap();
     }
+    function setPixel(g) { pixelBase = g; if (reduced) draw(); }
+    /** Scatter every particle so the current shape assembles again (used when the boot screen closes). */
+    function reform() {
+      if (reduced) return;
+      for (let i = 0; i < N; i++) { x[i] = Math.random() * W; y[i] = Math.random() * H; vx[i] = vy[i] = 0; }
+      shapeAt = performance.now();
+    }
+    /** Approximate viewport box of the hero bust, or null when the portrait is not showing. */
+    function faceBox() {
+      if (shape !== 'face' || game) return null;
+      const { cx, cy, sc } = faceFrame();
+      return { x: cx - 0.34 * sc, y: cy - 0.3 * sc, w: 0.68 * sc, h: 0.8 * sc };
+    }
+    function startGame(cb) {
+      if (game || reduced) return false;
+      const cols = mobile ? 4 : 6;
+      game = { cb, cols, prev: [shape, alphaTarget < 0.9], alive: new Uint8Array(cols * 3).fill(1), left: cols * 3, score: 0, bullets: [], shipX: W / 2, steer: 0, ox: 0, clearAt: 0, L: null };
+      shape = 'invaders'; shapeAt = pixelAt = performance.now(); alphaTarget = 1;
+      for (let i = 0; i < N; i++) delay[i] = s2[i] * P.stagger * 0.6;
+      return true;
+    }
+    function stopGame() {
+      if (!game) return;
+      const { cb, prev } = game;
+      game = null;
+      setShape(prev[0], prev[1]);
+      cb.onEnd?.();
+    }
+    function fire() {
+      if (!game?.L || game.clearAt || game.bullets.length >= 3) return;
+      game.bullets.push({ x: Math.round(game.shipX), y: game.L.shipY });
+      game.cb.onFire?.();
+    }
+    function steer(direction) { if (game) game.steer = direction; }
 
     function init() {
       sampleMonogram();
@@ -429,14 +542,17 @@ export function createSignalField(cv) {
       listen(window, 'pointermove', (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = e.pointerType === 'mouse' || e.pressure > 0; }, { passive: true });
       listen(document, 'pointerleave', () => { ptr.on = false; });
       listen(window, 'pointerup', (e) => { if (e.pointerType !== 'mouse') ptr.on = false; });
-      listen(window, 'pointerdown', (e) => { if (!reduced && !e.target.closest('a,button')) bursts.push({ x: e.clientX, y: e.clientY, t: performance.now() }); });
+      listen(window, 'pointerdown', (e) => {
+        if (reduced || e.target.closest('a,button')) return;
+        if (game) fire(); else bursts.push({ x: e.clientX, y: e.clientY, t: performance.now() });
+      });
     }
-    function setReduced(v) { reduced = v; if (v) { stop(); snap(); } else start(); }
+    function setReduced(v) { reduced = v; if (v) { stopGame(); stop(); snap(); } else start(); }
     /** Document-space top of the hero title; the portrait is framed above it. */
     function setAnchor(top) { if (top === anchor) return; anchor = top; if (reduced) snap(); }
     /** Viewport rect (or null) behind which particles are faded. */
     function setOcclusion(rect) { occlusion = rect; if (reduced) draw(); }
 
-    return { init, setShape, setReduced, setAnchor, setOcclusion, destroy() { disposed = true; stop(); clearTimeout(rt); listeners.abort(); }, get shape() { return shape; } };
+    return { init, setShape, setReduced, setAnchor, setOcclusion, setPixel, reform, faceBox, startGame, stopGame, fire, steer, destroy() { disposed = true; stop(); clearTimeout(rt); listeners.abort(); }, get shape() { return shape; } };
 
 }

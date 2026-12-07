@@ -439,5 +439,46 @@
     "footerTagline": "Making AI simpler and more reliable to ship, with solid engineering.",
     "youtubeButton": "Visit my YouTube channel",
     "credits": "Credits"
+  },
+  "game": {
+    "boot": {
+      "loading": "Loading player profile",
+      "press": "Press any key to start",
+      "ariaLabel": "Start browsing the portfolio",
+      "tap": "Tap anywhere to start"
+    },
+    "areaFound": "AREA DISCOVERED",
+    "achievement": "ACHIEVEMENT UNLOCKED",
+    "stages": {
+      "home": "Character select",
+      "metrics": "Achievements",
+      "capabilities": "Skill tree",
+      "work": "Quest log",
+      "foundations": "Passives",
+      "experience": "World map",
+      "stack": "Inventory",
+      "side-projects": "Side quests",
+      "sharing": "Broadcast",
+      "contact": "Continue"
+    },
+    "class": "Class",
+    "perks": "Perks",
+    "unlocked": "Unlocked",
+    "metricsUnlocked": "{{count}} key results unlocked",
+    "mission": "MISSION",
+    "cleared": "MISSION CLEAR",
+    "reward": "Reward",
+    "checkpoint": "Checkpoint saved",
+    "items": "{{count}} items",
+    "insertCoin": "copy the email to continue",
+    "emailUnlocked": "Achievement unlocked · contact acquired",
+    "konami": {
+      "title": "Hidden stage",
+      "hint": "Click or Space to fire · ←→ move · ESC exit",
+      "exit": "Exit hidden stage",
+      "unlocked": "Hidden stage unlocked",
+      "cleared": "Hidden stage cleared · {{score}} pts",
+      "reduced": "Reduced motion is on, so the hidden stage is unavailable"
+    }
   }
 }

@@ -1,19 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { setSfxEnabled } from "./game.js";
 
 const SRC = `${import.meta.env.BASE_URL}audio/bg.mp3`;
-const VOLUME = 0.45;
-const MUTED_KEY = "bgm-muted";
+const VOLUME = 0.25;
 
-const readMuted = () => { try { return localStorage.getItem(MUTED_KEY) === "1"; } catch { return false; } };
-const writeMuted = (muted) => { try { localStorage.setItem(MUTED_KEY, muted ? "1" : "0"); } catch { /* Keep the current page preference when storage is unavailable. */ } };
-
-/** Starts off, allows one page click to play, and respects an explicit mute. */
+/** Starts off, plays on the first page click of every load, and respects an explicit mute for the rest of the visit. */
 export function SoundToggle() {
   const { t } = useTranslation();
   const audio = useRef(null);
   const button = useRef(null);
-  const allowPageClick = useRef(!readMuted());
+  const allowPageClick = useRef(true);
   const [enabled, setEnabled] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -68,11 +65,12 @@ export function SoundToggle() {
     };
   }, []);
 
+  useEffect(() => setSfxEnabled(enabled && !failed), [enabled, failed]);
+
   function toggle() {
     const el = audio.current;
     allowPageClick.current = false;
     if (!enabled || failed) {
-      writeMuted(false);
       setEnabled(true); setFailed(false); setWaiting(false);
       if (el.error) el.load();
       el.play().catch((error) => {
@@ -82,7 +80,7 @@ export function SoundToggle() {
         console.error("Background music could not be played.", error); setFailed(true);
       });
     }
-    else { writeMuted(true); setEnabled(false); setWaiting(false); el.pause(); }
+    else { setEnabled(false); setWaiting(false); el.pause(); }
   }
 
   const label = t(failed ? "music.retry" : enabled ? "music.mute" : "music.play");

@@ -439,5 +439,46 @@
     "footerTagline": "用工程能力，让 AI 落地更简单、更可靠。",
     "youtubeButton": "访问 YouTube 频道",
     "credits": "素材署名"
+  },
+  "game": {
+    "boot": {
+      "loading": "正在载入玩家档案",
+      "press": "按任意键开始",
+      "ariaLabel": "开始浏览作品集",
+      "tap": "轻触任意位置开始"
+    },
+    "areaFound": "发现新区域 · AREA DISCOVERED",
+    "achievement": "成就解锁 · ACHIEVEMENT UNLOCKED",
+    "stages": {
+      "home": "角色选择",
+      "metrics": "成就",
+      "capabilities": "技能树",
+      "work": "任务日志",
+      "foundations": "被动技能",
+      "experience": "关卡地图",
+      "stack": "装备栏",
+      "side-projects": "支线任务",
+      "sharing": "频道",
+      "contact": "继续游戏"
+    },
+    "class": "职业",
+    "perks": "特性",
+    "unlocked": "已解锁",
+    "metricsUnlocked": "解锁 {{count}} 项关键成果",
+    "mission": "任务",
+    "cleared": "任务达成",
+    "reward": "奖励",
+    "checkpoint": "存档点已保存",
+    "items": "{{count}} 件",
+    "insertCoin": "复制邮箱，继续游戏",
+    "emailUnlocked": "成就解锁 · 已获取联系方式",
+    "konami": {
+      "title": "隐藏关卡",
+      "hint": "点击或空格射击 · ←→ 移动 · ESC 退出",
+      "exit": "退出隐藏关卡",
+      "unlocked": "隐藏关卡已解锁",
+      "cleared": "隐藏关卡完成 · {{score}} 分",
+      "reduced": "已开启减少动态效果，隐藏关卡不可用"
+    }
   }
 }
