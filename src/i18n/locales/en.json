@@ -392,7 +392,7 @@
     "items": {
       "room3d": {
         "type": "Indoor video-to-3D reconstruction",
-        "description": "Reconstructs a bedroom's layout, furniture, and materials from two phone videos, then exports a Blender scene and GLB model. Explore it in the browser in 360°, top-down, or first-person, and select furniture to move, rotate, or delete before saving a new layout.",
+        "description": "Two phone videos are all it takes to recreate a whole bedroom, from its layout to its furniture and materials. Look around from any angle, view it from above, or walk through the room, then move and rotate furniture to try out and save a new layout.",
         "screenshots": {
           "model": "From two phone videos to an editable 3D reconstruction",
           "views": "360° orbit, top-down layout, and first-person walkthrough",
