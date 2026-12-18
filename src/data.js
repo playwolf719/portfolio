@@ -40,6 +40,11 @@ export const sideProjects = [
     name: "Face3d",
     screenshots: ["overview", "turnaround", "comparison", "adjustments"],
   },
+  {
+    id: "room3d",
+    name: "Room3D",
+    screenshots: ["model", "views", "editor", "comparison"],
+  },
 ];
 
 // Text content lives in src/i18n/locales/*.json. Only structural/icon

@@ -390,6 +390,16 @@
     "nextScreenshot": "Next screenshot",
     "chromeStore": "Chrome Web Store",
     "items": {
+      "room3d": {
+        "type": "Indoor video-to-3D reconstruction",
+        "description": "Reconstructs a bedroom's layout, furniture, and materials from two phone videos, then exports a Blender scene and GLB model. Explore it in the browser in 360°, top-down, or first-person, and select furniture to move, rotate, or delete before saving a new layout.",
+        "screenshots": {
+          "model": "From two phone videos to an editable 3D reconstruction",
+          "views": "360° orbit, top-down layout, and first-person walkthrough",
+          "editor": "Selecting, dragging, and rotating furniture in the browser",
+          "comparison": "Video keyframes and Blender renders from matching angles"
+        }
+      },
       "facev2": {
         "type": "3D head reconstruction prototype",
         "description": "The demo model reconstructs a complete head, including hair, from multiple views of an AI-generated portrait. View it from any angle, fine-tune the nose bridge, nose width, chin, and face shape in real time, and export the result as a 3D file.",
