@@ -33,7 +33,7 @@ export function createSignalField(cv) {
     const noop = () => {};
     if (!ctx) return { init: noop, setShape: noop, setReduced: noop, setAnchor: noop, setOcclusion: noop, setPixel: noop, reform: noop, faceBox: () => null, startGame: () => false, stopGame: noop, fire: noop, steer: noop, destroy: noop };
     const listeners = new AbortController();
-    let disposed = false, rt = 0;
+    let rt = 0;
     const listen = (target, event, handler, options = {}) => target.addEventListener(event, handler, { ...options, signal: listeners.signal });
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
     let reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -44,7 +44,6 @@ export function createSignalField(cv) {
     let x, y, vx, vy, tx, ty, s1, s2, kind, delay;
     let buckets = [[], [], [], []];
     let shape = 'face', shapeAt = 0, alpha = 1, alphaTarget = 1;
-    let mono = new Float32Array(0), monoCount = 0;
     let nodes = [], edges = [];
     const foldX = new Float32Array(FOLD_COLUMNS * FOLD_ROWS);
     const foldY = new Float32Array(FOLD_COLUMNS * FOLD_ROWS);
@@ -82,30 +81,6 @@ export function createSignalField(cv) {
         delay[i] = s2[i] * P.stagger;
       }
       buildFaceTargets();
-    }
-
-    /** Sample the "B/D" monogram from rasterised text into normalised points. */
-    function sampleMonogram() {
-      const c = document.createElement('canvas');
-      const cw = 720, ch = 320;
-      c.width = cw; c.height = ch;
-      const g = c.getContext('2d');
-      g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.font = '700 260px "Space Grotesk", "Helvetica Neue", Arial, sans-serif';
-      g.fillText('B/D', cw / 2, ch / 2 + 8);
-      const img = g.getImageData(0, 0, cw, ch).data;
-      const pts = [];
-      let minX = cw, maxX = 0, minY = ch, maxY = 0;
-      for (let yy = 0; yy < ch; yy += 3) for (let xx = 0; xx < cw; xx += 3) {
-        if (img[(yy * cw + xx) * 4 + 3] > 140) {
-          pts.push(xx, yy);
-          if (xx < minX) minX = xx; if (xx > maxX) maxX = xx; if (yy < minY) minY = yy; if (yy > maxY) maxY = yy;
-        }
-      }
-      const bw = Math.max(1, maxX - minX), cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-      monoCount = pts.length / 2;
-      mono = new Float32Array(pts.length);
-      for (let i = 0; i < pts.length; i += 2) { mono[i] = (pts[i] - cx) / bw; mono[i + 1] = (pts[i + 1] - cy) / bw; }
     }
 
     /* ---- particle portrait: lit stipple bust from portrait.js, assigned per brightness bucket ---- */
@@ -198,20 +173,6 @@ export function createSignalField(cv) {
           const y1 = py * cp + z1 * sp, z2 = z1 * cp - py * sp, f = breathe * 4 / (4 - z2);
           tx[i] = cx + x1 * sc * f + Math.sin(t * 1.3 + s2[i] * 30) * 0.6;
           ty[i] = cy + y1 * sc * f + Math.cos(t * 1.1 + s1[i] * 30) * 0.6;
-        }
-      },
-      monogram(t) {
-        const cx = mobile ? W * 0.5 : W * 0.7, cy = mobile ? H * 0.3 : H * 0.42;
-        const sc = mobile ? W * 0.84 : Math.min(W * 0.46, H * 1.15);
-        for (let i = 0; i < N; i++) {
-          if (s1[i] < 0.1 || !monoCount) { // orbiting halo
-            const a = s2[i] * TAU + t * 0.12 * (kind[i] === 3 ? 2 : 1), rr = sc * (0.56 + s1[i] * 0.5);
-            tx[i] = cx + Math.cos(a) * rr; ty[i] = cy + Math.sin(a) * rr * 0.42;
-          } else {
-            const k = ((i * 7919) % monoCount) * 2;
-            tx[i] = cx + mono[k] * sc + Math.sin(t * 1.3 + s2[i] * 30) * 1.2;
-            ty[i] = cy + mono[k + 1] * sc + Math.cos(t * 1.1 + s1[i] * 30) * 1.2;
-          }
         }
       },
       network(t) {
@@ -529,14 +490,10 @@ export function createSignalField(cv) {
     function steer(direction) { if (game) game.steer = direction; }
 
     function init() {
-      sampleMonogram();
       portrait = buildPortrait();
       resize(true);
       shapeAt = performance.now();
       if (reduced) snap(); else start();
-      if (document.fonts && document.fonts.load) {
-        document.fonts.load('700 260px "Space Grotesk"').then(() => { if (!disposed) { sampleMonogram(); if (reduced) snap(); } }).catch(() => {});
-      }
       listen(window, 'resize', () => { clearTimeout(rt); rt = setTimeout(() => resize(false), 150); });
       listen(document, 'visibilitychange', () => { if (document.hidden) stop(); else start(); });
       listen(window, 'pointermove', (e) => { ptr.x = e.clientX; ptr.y = e.clientY; ptr.on = e.pointerType === 'mouse' || e.pressure > 0; }, { passive: true });
@@ -553,6 +510,6 @@ export function createSignalField(cv) {
     /** Viewport rect (or null) behind which particles are faded. */
     function setOcclusion(rect) { occlusion = rect; if (reduced) draw(); }
 
-    return { init, setShape, setReduced, setAnchor, setOcclusion, setPixel, reform, faceBox, startGame, stopGame, fire, steer, destroy() { disposed = true; stop(); clearTimeout(rt); listeners.abort(); }, get shape() { return shape; } };
+    return { init, setShape, setReduced, setAnchor, setOcclusion, setPixel, reform, faceBox, startGame, stopGame, fire, steer, destroy() { stop(); clearTimeout(rt); listeners.abort(); }, get shape() { return shape; } };
 
 }

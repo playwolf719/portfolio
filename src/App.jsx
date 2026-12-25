@@ -91,7 +91,7 @@ function Metrics() {
   const [unlocked, setUnlocked] = useState(() => new Set());
   const all = unlocked.size === items.length;
   useEffect(() => { if (all) emitGame("achievement", { text: t("game.metricsUnlocked", { count: items.length }) }); }, [all]);
-  return <section id="metrics" className="metrics" data-shape="monogram" aria-label={t("metrics.ariaLabel")}><div className="wrap"><ul>{items.map((item, i) => <li className="metric rv" data-unlocked={unlocked.has(i) || undefined} key={item.label} style={{ "--d": i }}><span className="badge" aria-hidden="true">✓ {t("game.unlocked")}</span><p className="val"><AnimatedNumber value={item.value} onDone={() => setUnlocked((prev) => prev.has(i) ? prev : new Set(prev).add(i))} /><small>{item.suffix}</small></p><p className="lab">{item.label}</p><p className="det">{item.detail}</p></li>)}</ul></div></section>;
+  return <section id="metrics" className="metrics" data-shape="face" aria-label={t("metrics.ariaLabel")}><div className="wrap"><ul>{items.map((item, i) => <li className="metric rv" data-unlocked={unlocked.has(i) || undefined} key={item.label} style={{ "--d": i }}><span className="badge" aria-hidden="true">✓ {t("game.unlocked")}</span><p className="val"><AnimatedNumber value={item.value} onDone={() => setUnlocked((prev) => prev.has(i) ? prev : new Set(prev).add(i))} /><small>{item.suffix}</small></p><p className="lab">{item.label}</p><p className="det">{item.detail}</p></li>)}</ul></div></section>;
 }
 
 function Capabilities() {
