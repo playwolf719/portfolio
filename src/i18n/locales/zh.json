@@ -389,6 +389,7 @@
     "previousScreenshot": "上一张截图",
     "nextScreenshot": "下一张截图",
     "chromeStore": "Chrome 应用商店",
+    "demo": "在线演示",
     "items": {
       "room3d": {
         "type": "室内视频 3D 重建",

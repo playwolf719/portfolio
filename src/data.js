@@ -38,11 +38,13 @@ export const sideProjects = [
   {
     id: "facev2",
     name: "Face3d",
+    demo: "https://face3d.playwolf719.workers.dev/",
     screenshots: ["overview", "turnaround", "comparison", "adjustments"],
   },
   {
     id: "room3d",
     name: "Room3D",
+    demo: "https://room3d.playwolf719.workers.dev/",
     screenshots: ["model", "views", "editor", "comparison"],
   },
 ];

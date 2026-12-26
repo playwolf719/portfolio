@@ -389,6 +389,7 @@
     "previousScreenshot": "Previous screenshot",
     "nextScreenshot": "Next screenshot",
     "chromeStore": "Chrome Web Store",
+    "demo": "Live demo",
     "items": {
       "room3d": {
         "type": "Indoor video-to-3D reconstruction",

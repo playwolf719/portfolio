@@ -84,7 +84,10 @@ function SideProject({ project, position }) {
       <p className="side-project-type">{t(`items.${project.id}.type`)}</p>
       <h3 id={titleId}>{project.name}</h3>
       <p className="side-project-description">{t(`items.${project.id}.description`)}</p>
-      {(project.github || project.chromeStore) && <div className="side-project-links">
+      {(project.github || project.chromeStore || project.demo) && <div className="side-project-links">
+        {project.demo && <a className="textlink" href={project.demo} target="_blank" rel="noopener noreferrer">
+          {t("demo")} <ArrowUpRight size={16} aria-hidden="true" />
+        </a>}
         {project.github && <a className="textlink" href={project.github} target="_blank" rel="noopener noreferrer" aria-label={`GitHub · ${project.name}`}>
           GitHub <ArrowUpRight size={16} aria-hidden="true" />
         </a>}
